@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Cult Classics Ballot</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#16151c;color:#f3f1f7;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+header{position:sticky;top:0;z-index:10;background:#16151c;border-bottom:1px solid #3a3745;padding:12px 16px}
+h1{font-size:20px;margin:0 0 4px}
+#count{margin:0;color:#ffb84d;font-weight:700}
+main{padding:12px 16px 48px;max-width:640px;margin:0 auto}
+h2{font-size:14px;margin:24px 0 8px;color:#b9b4c7;text-transform:uppercase;letter-spacing:.06em}
+label{display:block;font-weight:600;margin-bottom:6px}
+input[type=text]{width:100%;min-height:44px;padding:10px 12px;font:inherit;color:inherit;background:#23212b;border:1px solid #3a3745;border-radius:10px}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;min-width:44px;padding:8px 14px;border:1px solid #3a3745;background:#23212b;border-radius:10px;touch-action:manipulation}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #8ec5ff;outline-offset:2px}
+.toolbar{display:flex;gap:8px}
+.toolbar button{flex:1}
+.stack{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.primary{background:#ffb84d;color:#1a1305;border-color:#ffb84d;font-weight:700}
+.ghost{background:transparent}
+.hint{color:#b9b4c7;margin:6px 0 0;min-height:1.4em}
+#status{min-height:1.4em;color:#7fd99a;font-weight:600;margin:8px 0 0}
+details{margin-top:12px;background:#23212b;border:1px solid #3a3745;border-radius:10px;padding:8px 12px}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+details textarea{width:100%;min-height:260px;font:16px/1.4 ui-monospace,Menlo,Consolas,monospace;color:inherit;background:#16151c;border:1px solid #3a3745;border-radius:8px;padding:10px;margin:0 0 8px}
+ul{list-style:none;margin:0;padding:0}
+.empty{color:#b9b4c7;margin:0;padding:12px 0}
+.row{margin:0 0 8px;background:#23212b;border:1px solid #3a3745;border-radius:12px;overflow:hidden}
+.row.ranked{border-color:#ffb84d}
+.row-top{display:flex;align-items:stretch}
+.pick{flex:1;display:flex;gap:12px;align-items:center;text-align:left;background:none;border:0;border-radius:0;padding:10px 12px;min-height:56px;min-width:0}
+.pick:active{background:#34313f}
+.rank{flex:0 0 32px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;color:#ffb84d}
+.row:not(.ranked) .rank{color:#b9b4c7}
+.info{min-width:0}
+.t{display:block;font-weight:600;overflow-wrap:anywhere}
+.meta{display:block;color:#b9b4c7}
+.moves{display:flex}
+.moves button,.info-btn{border:0;border-left:1px solid #3a3745;border-radius:0;min-height:44px}
+.info-btn{font-size:18px;font-weight:700;flex:0 0 auto}
+.blurb{padding:0 12px 12px 56px;color:#d8d4e3}
+.blurb[hidden]{display:none}
+.blurb p{margin:8px 0 0}
+.blurb .nom{color:#ffb84d;font-weight:600}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Cult Classics Ballot</h1>
+  <p id="count" aria-live="polite">0 of 15 ranked</p>
+</header>
+
+<main>
+  <section>
+    <label for="name">Your name</label>
+    <input type="text" id="name" autocomplete="given-name" autocapitalize="words" placeholder="First name (or nickname)" required>
+  </section>
+
+  <section>
+    <h2>Voters guide</h2>
+    <div class="toolbar">
+      <button type="button" id="expand-all">Expand all</button>
+      <button type="button" id="collapse-all">Collapse all</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Your ranking (top = 1)</h2>
+    <ul id="ranked"></ul>
+    <p class="empty" id="ranked-empty">Tap a film below to rank it.</p>
+  </section>
+
+  <section>
+    <h2>Not yet ranked</h2>
+    <ul id="unranked"></ul>
+  </section>
+
+  <section>
+    <h2>Submit</h2>
+    <div class="stack">
+      <button type="button" id="copy" class="primary" disabled>Copy my ballot</button>
+      <button type="button" id="whatsapp" disabled>Share via WhatsApp</button>
+      <button type="button" id="reset" class="ghost">Reset ballot</button>
+    </div>
+    <p class="hint" id="hint"></p>
+    <p id="status" role="status"></p>
+    <details>
+      <summary>Show ballot text</summary>
+      <textarea id="preview" readonly aria-label="Ballot text"></textarea>
+    </details>
+  </section>
+</main>
+
+<script type="application/json" id="candidates">
+[
+  {"title":"Brick","year":2005,"director":"Rian Johnson","nominatedBy":"Karen","guideMaterial":"Johnson's directorial debut; indie neo-noir that flies under the radar. Joseph Gordon-Levitt plays a stoic, secretive high schooler unraveling a mystery involving a dead girl at his school. Fans especially praise the dialogue and music; described as haunting and quirky. Early work for Johnson and Gordon-Levitt makes it lesser known except to devoted repeat viewers."},
+  {"title":"Death to Smoochy","year":2002,"director":"Danny DeVito","nominatedBy":"Karen","guideMaterial":"One of Karen's favorite comedies. Box-office underperformer now known for its ridiculous premise: a kids' TV mascot tries to off his wholesome replacement. Noted for many quotable Robin Williams lines, including 'I've been shot! Salmonella!' Appeals to viewers who want to see childish, awful adults in an industry meant to set an example for kids."},
+  {"title":"The Cat in the Hat","year":2003,"director":"Bo Welch","nominatedBy":"Jackie","guideMaterial":"Negative reviews and box-office disappointment; criticism targeted the humor and the Cat's appearance; grossed $134M against a $109M budget; Audrey Geisel's dissatisfaction blocked further live-action Seuss adaptations. It received eight nominations at the 24th Golden Raspberry Awards. Jackie liked it as a kid and still sees mixed reviews online."},
+  {"title":"Snowpiercer","year":2013,"director":"Bong Joon-ho","nominatedBy":"Jackie","guideMaterial":"Released in Korea, did not have a wide US release, and became popular after release. She randomly watched it and was surprised by how much it hooked her, loved weird Tilda Swinton, and liked the mix of comedy, cool action scenes, and weird vibe."},
+  {"title":"The Gamers: Dorkness Rising","year":2008,"director":"Matt Vancil","nominatedBy":"Alex n","guideMaterial":"A Tacoma legend, filmed in the Tacoma area. Almost nonexistent budget, no formal advertising/promotion, and limited distribution. It is the sequel to the 50-minute original 'The Gamers,' a homemade passion project. Hook: 'Hide behind the mound of dead bards!!!' Pitch: 'If you know, you know' — a love letter to the awkward nerd in all of us; not high quality, but viewers are bonded for life, and in early YouTube/chat-forum/AIM days having it sent to you felt like an invitation into a weird, nerdy community."},
+  {"title":"The Love Witch","year":2016,"director":"Anna Biller","nominatedBy":"Haley","guideMaterial":"Patriarchy and the film's length limit widespread appeal. Password: tampon. Pitch: 60s aesthetic witchiness; love potions and death; stellar eye makeup."},
+  {"title":"Bubba Ho-tep","year":2002,"director":"Don Coscarelli","nominatedBy":"Andy","guideMaterial":"Roadshowed by the director across the country: only 32 prints circulated through festivals, but it earned critical success and won the Bram Stoker Award for Best Screenplay; by the DVD release it had cult status from positive reviews, lack of access, and Bruce Campbell's inclusion. Hook: Bruce Campbell's Elvis impersonation. Campbell and Ossie Davis play retirement-home residents who think they're Elvis and JFK and have to fight a mummy; recommended for fans of Widow's Bay or other comedy-horror."},
+  {"title":"Coherence","year":2013,"director":"James Ward Byrkit","nominatedBy":"Andy","guideMaterial":"Made on a small budget without wide marketing or release. The appeal is imagining how you would act in the situation while paying attention to the script's logic and how the pieces connect. Premise: a dinner party turns upside down when strange things start happening outside the house."},
+  {"title":"The Fall","year":2006,"director":"Tarsem Singh","nominatedBy":"Shea","guideMaterial":null},
+  {"title":"Under the Skin","year":2013,"director":"Jonathan Glazer","nominatedBy":"Shea","guideMaterial":null},
+  {"title":"Night Watch","year":2004,"director":"Timur Bekmambetov","nominatedBy":"Chris","guideMaterial":null},
+  {"title":"The Boondock Saints","year":1999,"director":"Troy Duffy","nominatedBy":"Nate","guideMaterial":"Starring Norman Reedus, Sean Patrick Flanery, and Willem Dafoe. After the 1999 Columbine massacre, distributors would not touch the film due to graphic vigilante violence, limiting its US theatrical release to 5 theaters in January 2000 before it became a cult classic on home video. Password: Veritas Aequitas. Pitch: two devout Irish-Catholic brothers in Boston become vigilantes after believing they have a divine calling to rid the city of criminals; as they execute mobsters, eccentric FBI agent Dafoe investigates and grows conflicted about their methods."},
+  {"title":"The Faculty","year":1998,"director":"Robert Rodriguez","nominatedBy":"Nate","guideMaterial":"Starring Josh Hartnett, Elijah Wood, Jordana Brewster, Clea DuVall, Famke Janssen, Robert Patrick, and Jon Stewart. Released Christmas Day 1998 amid stiff holiday competition, opened fifth despite an expensive marketing campaign, grossed around $40M domestically, and later developed a cult following. Password: 'Guaranteed to jack you up!' Pitch: small-town high school students discover teachers are being taken over by alien parasites; teenage outcasts band together to stop the invasion, mixing Breakfast Club and Body Snatchers with 90s vibes, ensemble cast, and legendary soundtrack."},
+  {"title":"Kiss Kiss Bang Bang","year":2005,"director":"Shane Black","nominatedBy":"Rebecca","guideMaterial":null},
+  {"title":"Be Kind Rewind","year":2008,"director":"Michel Gondry","nominatedBy":"Rebecca","guideMaterial":null}
+]
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  // Display order of films in the lists: 'alpha' (A–Z) or 'random' (shuffled once per visit).
+  var DISPLAY_ORDER = 'alpha';
+
+  var STORAGE_KEY = 'cult-classics-ballot-v1';
+
+  // Voter-guide copy: a one-sentence film synopsis and a condensed anecdote (null when none).
+  var NOTES = {
+    'Brick': {
+      synopsis: 'A loner high-schooler (Joseph Gordon-Levitt) investigates the death of his ex-girlfriend in a hard-boiled neo-noir set among the cliques of a suburban school.',
+      anecdote: 'Rian Johnson’s debut flew under the radar, and fans praise its sharp dialogue, music, and haunting, quirky tone.'
+    },
+    'Death to Smoochy': {
+      synopsis: 'Robin Williams plays a bitter, washed-up children’s TV host who schemes against the wholesome new host played by Edward Norton.',
+      anecdote: 'It underperformed at the box office but is now a cult favorite for its ridiculous premise and quotable Robin Williams lines, including “I’ve been shot! Salmonella!” It appeals to anyone who enjoys seeing childish, awful adults in a job meant to set an example for kids.'
+    },
+    'The Cat in the Hat': {
+      synopsis: 'Mike Myers stars in this live-action adaptation of the Dr. Seuss classic, directed by Bo Welch.',
+      anecdote: 'Critics and audiences disliked its humor and the Cat’s look, and it grossed $134M on a $109M budget. It earned eight Golden Raspberry nominations, and Audrey Geisel’s dissatisfaction blocked further live-action Seuss adaptations.'
+    },
+    'Snowpiercer': {
+      synopsis: 'Bong Joon-ho’s sci-fi thriller follows the last survivors of a frozen Earth, who live aboard a train that never stops moving.',
+      anecdote: 'It had no wide US release but became popular after its run, and it hooks viewers with its mix of comedy, action, and weirdness. Tilda Swinton’s performance is a standout.'
+    },
+    'The Gamers: Dorkness Rising': {
+      synopsis: 'A shoestring-budget fantasy comedy about a group of tabletop gamers, shot in the Tacoma area as the sequel to a homemade original.',
+      anecdote: 'With almost no budget or promotion, it isn’t high quality, but viewers who found it through early YouTube and chat forums feel bonded for life. It’s an “if you know, you know” love letter to the awkward nerd in all of us.'
+    },
+    'The Love Witch': {
+      synopsis: 'A woman who uses witchcraft and love potions to win the men she wants, styled in a deliberately 1960s look, written and directed by Anna Biller.',
+      anecdote: 'Its length and themes limit wide appeal, but fans love its 60s aesthetic, love potions, and stellar eye makeup.'
+    },
+    'Bubba Ho-tep': {
+      synopsis: 'Bruce Campbell plays an aging Elvis in a retirement home who teams up with a fellow resident, who believes he is JFK (Ossie Davis), to fight a mummy.',
+      anecdote: 'Only 32 prints circulated through festivals, but it won the Bram Stoker Award for Best Screenplay and became a cult hit on DVD. Recommended for fans of comedy-horror.'
+    },
+    'Coherence': {
+      synopsis: 'A dinner party turns upside down when strange things start happening outside the house.',
+      anecdote: 'Made on a small budget without wide marketing, its appeal is imagining how you would act in the situation while following the script’s logic and how the pieces connect.'
+    },
+    'The Fall': {
+      synopsis: 'Tarsem Singh’s visually lush fantasy follows an injured stuntman who spins an epic tale for a young girl in a hospital.',
+      anecdote: null
+    },
+    'Under the Skin': {
+      synopsis: 'Scarlett Johansson plays an alien who lures men in Scotland, in Jonathan Glazer’s unsettling sci-fi drama.',
+      anecdote: null
+    },
+    'Night Watch': {
+      synopsis: 'A Russian fantasy thriller in which the Night Watch, a group of secret agents, polices the battle between light and dark in Moscow.',
+      anecdote: null
+    },
+    'The Boondock Saints': {
+      synopsis: 'Two devout Irish-Catholic brothers in Boston become vigilantes, and an eccentric FBI agent (Willem Dafoe) starts investigating them.',
+      anecdote: 'After the Columbine massacre, distributors avoided its graphic vigilante violence, so it opened in only 5 US theaters in January 2000 before becoming a home-video cult classic.'
+    },
+    'The Faculty': {
+      synopsis: 'Small-town high-schoolers discover that their teachers are being taken over by alien parasites, and band together to stop the invasion.',
+      anecdote: 'It opened on Christmas Day 1998 amid holiday competition, grossed about $40M, and later built a cult following. Fans love its ensemble cast, 90s vibe, and mashup of The Breakfast Club and Body Snatchers.'
+    },
+    'Kiss Kiss Bang Bang': {
+      synopsis: 'A small-time thief gets pulled into a Los Angeles crime caper after being mistaken for an actor, starring Robert Downey Jr. and Val Kilmer.',
+      anecdote: null
+    },
+    'Be Kind Rewind': {
+      synopsis: 'When a clumsy clerk accidentally erases every tape in a video rental store, he and his friend remake the movies by hand.',
+      anecdote: null
+    }
+  };
+
+  var CANDIDATES = JSON.parse(document.getElementById('candidates').textContent);
+  var TOTAL = CANDIDATES.length;
+  var BY_TITLE = {};
+  CANDIDATES.forEach(function (c) { BY_TITLE[c.title] = c; });
+
+  var ORDER = CANDIDATES.map(function (c) { return c.title; });
+  if (DISPLAY_ORDER === 'random') {
+    for (var i = ORDER.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = ORDER[i]; ORDER[i] = ORDER[j]; ORDER[j] = tmp;
+    }
+  } else {
+    ORDER.sort(function (a, b) { return a.localeCompare(b); });
+  }
+
+  var state = { name: '', ranked: [] };
+  var expanded = {};
+
+  var el = {
+    name: document.getElementById('name'),
+    count: document.getElementById('count'),
+    ranked: document.getElementById('ranked'),
+    rankedEmpty: document.getElementById('ranked-empty'),
+    unranked: document.getElementById('unranked'),
+    copy: document.getElementById('copy'),
+    whatsapp: document.getElementById('whatsapp'),
+    reset: document.getElementById('reset'),
+    hint: document.getElementById('hint'),
+    status: document.getElementById('status'),
+    preview: document.getElementById('preview'),
+    expandAll: document.getElementById('expand-all'),
+    collapseAll: document.getElementById('collapse-all')
+  };
+
+  // ---------- persistence ----------
+  function load() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (saved && typeof saved === 'object') {
+        if (typeof saved.name === 'string') state.name = saved.name;
+        if (Array.isArray(saved.ranked)) {
+          state.ranked = saved.ranked.filter(function (t, idx, arr) {
+            return BY_TITLE.hasOwnProperty(t) && arr.indexOf(t) === idx;
+          });
+        }
+      }
+    } catch (e) { /* storage unavailable or corrupt: start fresh */ }
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) { /* storage unavailable: ballot still works in this session */ }
+  }
+
+  // ---------- ballot output ----------
+  function ballotText() {
+    var name = state.name.replace(/[\r\n]+/g, ' ').trim();
+    var lines = ['CULT CLASSICS BALLOT', 'Name: ' + name];
+    state.ranked.forEach(function (title, idx) {
+      var c = BY_TITLE[title];
+      lines.push((idx + 1) + '. ' + c.title + ' (' + c.year + ')');
+    });
+    return lines.join('\n');
+  }
+
+  function isReady() {
+    return state.ranked.length === TOTAL && state.name.trim() !== '';
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () {
+        return legacyCopy(text);
+      });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  // Fallback for older iOS Safari and non-secure contexts.
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.contentEditable = 'true';
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(ta);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+    } catch (e) {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  // ---------- rendering ----------
+  function h(tag, attrs, children) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        if (attrs[k] === false || attrs[k] == null) return;
+        if (attrs[k] === true) node.setAttribute(k, '');
+        else node.setAttribute(k, attrs[k]);
+      });
+    }
+    (children || []).forEach(function (c) {
+      if (c == null) return;
+      node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+    });
+    return node;
+  }
+
+  function makeRow(title, rankIndex) {
+    var c = BY_TITLE[title];
+    var note = NOTES[title] || { synopsis: '', anecdote: null };
+    var ranked = rankIndex >= 0;
+    var open = !!expanded[title];
+    var blurbId = 'blurb-' + CANDIDATES.indexOf(c);
+
+    var pick = h('button', {
+      type: 'button', 'data-act': 'pick', 'data-id': title, class: 'pick',
+      'aria-label': (ranked ? 'Ranked ' + (rankIndex + 1) + ': ' : 'Not ranked: ') + c.title + ' (' + c.year + '). ' +
+        (ranked ? 'Tap to remove from ranking.' : 'Tap to add to ranking.')
+    }, [
+      h('span', { class: 'rank', 'aria-hidden': 'true' }, [ranked ? String(rankIndex + 1) : '–']),
+      h('span', { class: 'info' }, [
+        h('span', { class: 't' }, [c.title]),
+        h('span', { class: 'meta' }, [c.year + ' · ' + c.director])
+      ])
+    ]);
+
+    var rowTop = h('div', { class: 'row-top' }, [pick]);
+
+    if (ranked) {
+      var last = state.ranked.length - 1;
+      rowTop.appendChild(h('div', { class: 'moves' }, [
+        h('button', {
+          type: 'button', 'data-act': 'up', 'data-id': title,
+          disabled: rankIndex === 0, 'aria-label': 'Move ' + c.title + ' up'
+        }, ['▲']),
+        h('button', {
+          type: 'button', 'data-act': 'down', 'data-id': title,
+          disabled: rankIndex === last, 'aria-label': 'Move ' + c.title + ' down'
+        }, ['▼'])
+      ]));
+    }
+
+    rowTop.appendChild(h('button', {
+      type: 'button', class: 'info-btn', 'data-act': 'info', 'data-id': title,
+      'aria-expanded': open ? 'true' : 'false', 'aria-controls': blurbId,
+      'aria-label': 'About ' + c.title
+    }, ['ⓘ']));
+
+    var blurb = h('div', { class: 'blurb', id: blurbId, hidden: !open }, [
+      h('p', { class: 'nom' }, ['Nominated by ' + c.nominatedBy]),
+      h('p', null, [note.synopsis]),
+      note.anecdote ? h('p', null, [note.anecdote]) : null
+    ]);
+
+    return h('li', { class: 'row' + (ranked ? ' ranked' : '') }, [rowTop, blurb]);
+  }
+
+  function currentFocusKey() {
+    var a = document.activeElement;
+    if (a && a.dataset && a.dataset.act) return a.dataset.act + '|' + a.dataset.id;
+    return null;
+  }
+
+  function restoreFocus(key) {
+    if (!key) return;
+    var parts = key.split('|');
+    var nodes = document.querySelectorAll('button[data-act]');
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i].dataset.act === parts[0] && nodes[i].dataset.id === parts[1] && !nodes[i].disabled) {
+        nodes[i].focus({ preventScroll: true });
+        return;
+      }
+    }
+  }
+
+  function render(focusKey) {
+    el.ranked.innerHTML = '';
+    el.unranked.innerHTML = '';
+
+    state.ranked.forEach(function (title, idx) {
+      el.ranked.appendChild(makeRow(title, idx));
+    });
+    el.rankedEmpty.hidden = state.ranked.length > 0;
+
+    var rankedSet = {};
+    state.ranked.forEach(function (t) { rankedSet[t] = true; });
+    ORDER.forEach(function (title) {
+      if (!rankedSet[title]) el.unranked.appendChild(makeRow(title, -1));
+    });
+
+    el.count.textContent = state.ranked.length + ' of ' + TOTAL + ' ranked';
+    updateOutput();
+    restoreFocus(focusKey);
+  }
+
+  function updateOutput() {
+    var ready = isReady();
+    el.copy.disabled = !ready;
+    el.whatsapp.disabled = !ready;
+
+    if (ready) {
+      el.hint.textContent = '';
+    } else if (state.name.trim() === '' && state.ranked.length < TOTAL) {
+      el.hint.textContent = 'Enter your name and rank all ' + TOTAL + ' films to continue.';
+    } else if (state.name.trim() === '') {
+      el.hint.textContent = 'Enter your name to continue.';
+    } else {
+      el.hint.textContent = 'Rank all ' + TOTAL + ' films to continue (' + (TOTAL - state.ranked.length) + ' left).';
+    }
+
+    el.preview.value = ballotText();
+  }
+
+  // ---------- actions ----------
+  function flash(msg) {
+    el.status.textContent = msg;
+  }
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('button[data-act]') : null;
+    if (!btn || btn.disabled) return;
+    var act = btn.dataset.act;
+    var title = btn.dataset.id;
+    var focusKey = act + '|' + title;
+    var idx = state.ranked.indexOf(title);
+
+    if (act === 'pick') {
+      if (idx >= 0) state.ranked.splice(idx, 1);
+      else state.ranked.push(title);
+    } else if (act === 'up' && idx > 0) {
+      state.ranked.splice(idx - 1, 0, state.ranked.splice(idx, 1)[0]);
+    } else if (act === 'down' && idx >= 0 && idx < state.ranked.length - 1) {
+      state.ranked.splice(idx + 1, 0, state.ranked.splice(idx, 1)[0]);
+    } else if (act === 'info') {
+      expanded[title] = !expanded[title];
+    } else {
+      return;
+    }
+
+    flash('');
+    save();
+    render(focusKey);
+  });
+
+  el.name.addEventListener('input', function () {
+    state.name = el.name.value;
+    save();
+    flash('');
+    updateOutput();
+  });
+
+  el.expandAll.addEventListener('click', function () {
+    CANDIDATES.forEach(function (c) { expanded[c.title] = true; });
+    render(null);
+  });
+
+  el.collapseAll.addEventListener('click', function () {
+    expanded = {};
+    render(null);
+  });
+
+  el.copy.addEventListener('click', function () {
+    var text = ballotText();
+    copyText(text).then(function (ok) {
+      if (ok) {
+        flash('Copied ✓');
+        el.copy.textContent = 'Copied ✓';
+        setTimeout(function () { el.copy.textContent = 'Copy my ballot'; }, 2000);
+      } else {
+        flash('Copy failed. Open “Show ballot text” and copy it manually.');
+      }
+    });
+  });
+
+  el.whatsapp.addEventListener('click', function () {
+    var url = 'https://wa.me/?text=' + encodeURIComponent(ballotText());
+    window.open(url, '_blank', 'noopener');
+  });
+
+  el.reset.addEventListener('click', function () {
+    if (!window.confirm('Clear your name and ranking?')) return;
+    state = { name: '', ranked: [] };
+    expanded = {};
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
+    el.name.value = '';
+    flash('Ballot reset.');
+    render(null);
+  });
+
+  // ---------- init ----------
+  load();
+  el.name.value = state.name;
+  render(null);
+})();
+</script>
+</body>
+</html>
