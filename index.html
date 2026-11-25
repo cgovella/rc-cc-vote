@@ -43,6 +43,8 @@ ul{list-style:none;margin:0;padding:0}
 .meta{display:block;color:#b9b4c7}
 .moves{display:flex}
 .moves button,.info-btn{border:0;border-left:1px solid #3a3745;border-radius:0;min-height:44px}
+.moves button[data-act=up]{color:#4ade80}
+.moves button[data-act=down]{color:#f87171}
 .info-btn{font-size:18px;font-weight:700;flex:0 0 auto}
 .blurb{padding:0 12px 12px 56px;color:#d8d4e3}
 .blurb[hidden]{display:none}
@@ -54,7 +56,7 @@ ul{list-style:none;margin:0;padding:0}
 
 <header>
   <h1>Cult Classics Ballot</h1>
-  <p id="count" aria-live="polite">0 of 15 ranked</p>
+  <p id="count" aria-live="polite">0 of 15 ranked (minimum 10)</p>
 </header>
 
 <main>
@@ -124,6 +126,9 @@ ul{list-style:none;margin:0;padding:0}
 
   // Display order of films in the lists: 'alpha' (A–Z) or 'random' (shuffled once per visit).
   var DISPLAY_ORDER = 'alpha';
+
+  // Minimum number of films a voter must rank before the ballot can be submitted.
+  var MIN_RANK = 10;
 
   var STORAGE_KEY = 'cult-classics-ballot-v1';
 
@@ -258,7 +263,7 @@ ul{list-style:none;margin:0;padding:0}
   }
 
   function isReady() {
-    return state.ranked.length === TOTAL && state.name.trim() !== '';
+    return state.ranked.length >= MIN_RANK && state.name.trim() !== '';
   }
 
   function copyText(text) {
@@ -397,7 +402,7 @@ ul{list-style:none;margin:0;padding:0}
       if (!rankedSet[title]) el.unranked.appendChild(makeRow(title, -1));
     });
 
-    el.count.textContent = state.ranked.length + ' of ' + TOTAL + ' ranked';
+    el.count.textContent = state.ranked.length + ' of ' + TOTAL + ' ranked (minimum ' + MIN_RANK + ')';
     updateOutput();
     restoreFocus(focusKey);
   }
@@ -409,12 +414,12 @@ ul{list-style:none;margin:0;padding:0}
 
     if (ready) {
       el.hint.textContent = '';
-    } else if (state.name.trim() === '' && state.ranked.length < TOTAL) {
-      el.hint.textContent = 'Enter your name and rank all ' + TOTAL + ' films to continue.';
+    } else if (state.name.trim() === '' && state.ranked.length < MIN_RANK) {
+      el.hint.textContent = 'Enter your name and rank at least ' + MIN_RANK + ' films to continue.';
     } else if (state.name.trim() === '') {
       el.hint.textContent = 'Enter your name to continue.';
     } else {
-      el.hint.textContent = 'Rank all ' + TOTAL + ' films to continue (' + (TOTAL - state.ranked.length) + ' left).';
+      el.hint.textContent = 'Rank at least ' + MIN_RANK + ' films to continue (' + (MIN_RANK - state.ranked.length) + ' more).';
     }
 
     el.preview.value = ballotText();
