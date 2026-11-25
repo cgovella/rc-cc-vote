@@ -362,7 +362,7 @@ ul{list-style:none;margin:0;padding:0}
 
     var blurb = h('div', { class: 'blurb', id: blurbId, hidden: !open }, [
       h('p', { class: 'nom' }, ['Nominated by ' + c.nominatedBy]),
-      h('p', null, [note.synopsis]),
+      h('p', null, [note.synopsis ? h('i', null, [note.synopsis]) : null]),
       note.anecdote ? h('p', null, [note.anecdote]) : null
     ]);
 
