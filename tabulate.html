@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Cult Classics Tabulator</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#16151c;color:#f3f1f7;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.page{padding:16px;max-width:1200px;margin:0 auto}
+.top{margin:8px 0 32px}
+.layout{display:grid;grid-template-columns:1fr;gap:24px}
+@media(min-width:760px){.layout{grid-template-columns:260px 1fr}}
+h1{font-size:20px;margin:0 0 12px}
+h2{font-size:18px;margin:0 0 12px}
+section{margin-bottom:28px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.head label{font-weight:600}
+textarea{width:100%;min-height:420px;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;color:inherit;background:#23212b;border:1px solid #3a3745;border-radius:10px;padding:10px}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;padding:8px 18px;border:1px solid #3a3745;background:#23212b;border-radius:10px;touch-action:manipulation}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #8ec5ff;outline-offset:2px}
+.primary{background:#ffa500;color:#1a1305;border-color:#ffa500;font-weight:700}
+.winners{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center}
+@media(max-width:520px){.winners{grid-template-columns:1fr}}
+.winner{background:#23212b;border:2px solid #ffa500;border-radius:12px;padding:12px}
+.winner .n{font-size:22px;font-weight:700;color:#ffa500}
+.winner .t{font-weight:600;overflow-wrap:anywhere}
+.winner .tie{color:#ffe3b0;font-size:14px}
+.tb{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.tb label{display:flex;flex-direction:column;gap:4px;font-size:14px;max-width:170px}
+input[type=number]{width:100%;min-height:44px;font:inherit;color:inherit;background:#23212b;border:1px solid #3a3745;border-radius:10px;padding:0 8px}
+.msg{margin:6px 0;padding:8px 12px;border-radius:10px;border:1px solid #3a3745;background:#23212b;font-size:14px}
+.msg.err{border-color:#f87171;color:#fecaca}
+.msg.warn{border-color:#ffb84d;color:#ffe3b0}
+.notes{color:#b9b4c7;font-size:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:#23212b;border:1px solid #3a3745}
+th,td{padding:8px 10px;border-bottom:1px solid #3a3745;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:190px}
+th{color:#b9b4c7;font-size:14px}
+td.z{color:#6f6b7d}
+td.total{font-weight:700;color:#ffa500}
+tr.win td{background:#3a2a05}
+tr.win td:first-child{font-weight:700;box-shadow:inset 4px 0 #ffa500}
+</style>
+</head>
+<body>
+<div class="page">
+  <section class="top">
+    <h2>Top 3 Winners</h2>
+    <div id="winners" class="winners"></div>
+  </section>
+  <div class="layout">
+    <aside>
+      <div class="head"><label for="input">Paste Ballots</label><button type="button" id="run" class="primary">Rank</button></div>
+      <textarea id="input" aria-label="Pasted ballots" spellcheck="false" placeholder="CULT CLASSICS BALLOT&#10;Name: Jackie&#10;1. Brick (2005)&#10;..."></textarea>
+      <div id="parse"></div>
+    </aside>
+    <main>
+      <section id="tiesec" hidden>
+        <h2>Tie Breakers</h2>
+        <p class="notes" id="tienote"></p>
+        <div class="tb" id="tb"></div>
+      </section>
+      <section>
+        <h2>Ballot Scores Table</h2>
+        <div id="table" class="scroll"></div>
+        <p class="notes">1st = 15 points … 15th = 1 point; unranked = 0. Winners are highlighted.</p>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script type="text/plain" id="sample">CULT CLASSICS BALLOT
+Name: Melissa
+1. The Fall (2006)
+2. Be Kind Rewind (2008)
+3. Snowpiercer (2013)
+4. The Faculty (1998)
+5. Night Watch (2004)
+6. Kiss Kiss Bang Bang (2005)
+7. Brick (2005)
+8. Death to Smoochy (2002)
+9. Bubba Ho-tep (2002)
+10. The Boondock Saints (1999)
+11. The Gamers: Dorkness Rising (2008)
+12. The Love Witch (2016)
+13. Coherence (2013)
+14. The Cat in the Hat (2003)
+15. Under the Skin (2013)
+
+CULT CLASSICS BALLOT
+Name: Jory
+1. Bubba Ho-tep (2002)
+2. Death to Smoochy (2002)
+3. Under the Skin (2013)
+4. The Gamers: Dorkness Rising (2008)
+5. The Boondock Saints (1999)
+6. Be Kind Rewind (2008)
+7. Brick (2005)
+8. Night Watch (2004)
+9. The Faculty (1998)
+10. Coherence (2013)
+11. Snowpiercer (2013)
+12. The Fall (2006)
+13. The Love Witch (2016)
+14. Kiss Kiss Bang Bang (2005)
+15. The Cat in the Hat (2003)
+
+CULT CLASSICS BALLOT
+Name: Karen
+1. Coherence (2013)
+2. The Fall (2006)
+3. Snowpiercer (2013)
+4. The Boondock Saints (1999)
+5. The Love Witch (2016)
+6. Death to Smoochy (2002)
+7. The Faculty (1998)
+8. Be Kind Rewind (2008)
+9. Bubba Ho-tep (2002)
+10. Under the Skin (2013)
+
+CULT CLASSICS BALLOT
+Name: Andy
+1. Coherence (2013)
+2. Bubba Ho-tep (2002)
+3. Brick (2005)
+4. Be Kind Rewind (2008)
+5. Death to Smoochy (2002)
+6. The Faculty (1998)
+7. Night Watch (2004)
+8. The Fall (2006)
+9. The Love Witch (2016)
+10. Under the Skin (2013)
+11. The Boondock Saints (1999)
+12. Snowpiercer (2013)
+
+CULT CLASSICS BALLOT
+Name: Alex n
+1. The Gamers: Dorkness Rising (2008)
+2. The Love Witch (2016)
+3. Be Kind Rewind (2008)
+4. Bubba Ho-tep (2002)
+5. The Faculty (1998)
+6. The Fall (2006)
+7. Under the Skin (2013)
+8. Death to Smoochy (2002)
+9. Night Watch (2004)
+10. Kiss Kiss Bang Bang (2005)
+11. The Cat in the Hat (2003)
+12. Snowpiercer (2013)
+13. The Boondock Saints (1999)
+14. Coherence (2013)
+15. Brick (2005)
+
+CULT CLASSICS BALLOT
+Name: Nate
+1. Coherence (2013)
+2. The Love Witch (2016)
+3. The Gamers: Dorkness Rising (2008)
+4. The Cat in the Hat (2003)
+5. Night Watch (2004)
+6. The Boondock Saints (1999)
+7. The Faculty (1998)
+8. Bubba Ho-tep (2002)
+9. Brick (2005)
+10. The Fall (2006)
+11. Be Kind Rewind (2008)
+12. Death to Smoochy (2002)
+13. Kiss Kiss Bang Bang (2005)
+14. Snowpiercer (2013)
+15. Under the Skin (2013)
+
+CULT CLASSICS BALLOT
+Name: Rebecca
+1. The Fall (2006)
+2. Bubba Ho-tep (2002)
+3. Be Kind Rewind (2008)
+4. Brick (2005)
+5. Snowpiercer (2013)
+6. The Gamers: Dorkness Rising (2008)
+7. The Love Witch (2016)
+8. Coherence (2013)
+9. Kiss Kiss Bang Bang (2005)
+10. Death to Smoochy (2002)
+11. Night Watch (2004)
+12. The Boondock Saints (1999)
+13. The Faculty (1998)
+14. Under the Skin (2013)
+15. The Cat in the Hat (2003)
+
+CULT CLASSICS BALLOT
+Name: Jackie
+1. The Faculty (1998)
+2. Brick (2005)
+3. Be Kind Rewind (2008)
+4. Snowpiercer (2013)
+5. Kiss Kiss Bang Bang (2005)
+6. Death to Smoochy (2002)
+7. The Love Witch (2016)
+8. Coherence (2013)
+9. The Cat in the Hat (2003)
+10. The Boondock Saints (1999)
+
+CULT CLASSICS BALLOT
+Name: Chris
+1. The Fall (2006)
+2. Death to Smoochy (2002)
+3. The Love Witch (2016)
+4. Kiss Kiss Bang Bang (2005)
+5. Brick (2005)
+6. Coherence (2013)
+7. The Faculty (1998)
+8. The Gamers: Dorkness Rising (2008)
+9. Snowpiercer (2013)
+10. The Boondock Saints (1999)
+11. Be Kind Rewind (2008)
+12. The Cat in the Hat (2003)
+13. Under the Skin (2013)
+14. Bubba Ho-tep (2002)
+15. Night Watch (2004)</script>
+<script type="application/json" id="slate">[{"title": "Brick", "year": 2005, "label": "Brick (2005)"}, {"title": "Death to Smoochy", "year": 2002, "label": "Death to Smoochy (2002)"}, {"title": "The Cat in the Hat", "year": 2003, "label": "The Cat in the Hat (2003)"}, {"title": "Snowpiercer", "year": 2013, "label": "Snowpiercer (2013)"}, {"title": "The Gamers: Dorkness Rising", "year": 2008, "label": "The Gamers: Dorkness Rising (2008)"}, {"title": "The Love Witch", "year": 2016, "label": "The Love Witch (2016)"}, {"title": "Bubba Ho-tep", "year": 2002, "label": "Bubba Ho-tep (2002)"}, {"title": "Coherence", "year": 2013, "label": "Coherence (2013)"}, {"title": "The Fall", "year": 2006, "label": "The Fall (2006)"}, {"title": "Under the Skin", "year": 2013, "label": "Under the Skin (2013)"}, {"title": "Night Watch", "year": 2004, "label": "Night Watch (2004)"}, {"title": "The Boondock Saints", "year": 1999, "label": "The Boondock Saints (1999)"}, {"title": "The Faculty", "year": 1998, "label": "The Faculty (1998)"}, {"title": "Kiss Kiss Bang Bang", "year": 2005, "label": "Kiss Kiss Bang Bang (2005)"}, {"title": "Be Kind Rewind", "year": 2008, "label": "Be Kind Rewind (2008)"}]</script>
+<script>
+(function () {
+  'use strict';
+  var SLATE = JSON.parse(document.getElementById('slate').textContent);
+  var WINNERS = 3, MIN_RANK = 10;
+  var STORAGE_KEY = 'cult-classics-tabulator-v2';
+  var $ = function (id) { return document.getElementById(id); };
+  var state = {ballots: [], tiebreak: {}};
+
+  function norm(s) { return s.toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim(); }
+  var BY_FULL = {}, BY_TITLE = {};
+  SLATE.forEach(function (c) { BY_FULL[norm(c.label)] = c.label; BY_TITLE[norm(c.title)] = c.label; });
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
+
+  // ---------- parsing ----------
+  function parseBallots(text) {
+    var chunks = text.replace(/\r/g, '').split(/^\s*CULT CLASSICS BALLOT\s*$/im).slice(1);
+    var ballots = [], problems = [];
+    chunks.forEach(function (chunk, i) {
+      var lines = chunk.split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+      var m = /^name\s*:\s*(.*)$/i.exec(lines.shift() || '');
+      var name = m ? m[1].trim() : '';
+      var id = name || ('ballot #' + (i + 1));
+      if (!name) { problems.push({lvl: 'err', text: 'Ballot #' + (i + 1) + ': missing “Name:” line — skipped.'}); return; }
+      var ranks = [], seen = {}, bad = false;
+      lines.forEach(function (line) {
+        var lm = /^(\d+)\s*[.)]\s*(.+)$/.exec(line);
+        if (!lm) { problems.push({lvl: 'warn', text: id + ': ignored line “' + line + '”.'}); return; }
+        var raw = lm[2].trim();
+        var label = BY_FULL[norm(raw)] || BY_TITLE[norm(raw.replace(/\s*\(\d{4}\)\s*$/, ''))];
+        if (!label) { problems.push({lvl: 'err', text: id + ': unknown film “' + raw + '” — ballot skipped.'}); bad = true; return; }
+        if (seen[label]) { problems.push({lvl: 'err', text: id + ': “' + label + '” listed twice — ballot skipped.'}); bad = true; return; }
+        seen[label] = true; ranks.push({n: +lm[1], label: label});
+      });
+      if (bad) return;
+      ranks.sort(function (a, b) { return a.n - b.n; });
+      if (ranks.length < MIN_RANK) { problems.push({lvl: 'err', text: id + ': only ' + ranks.length + ' films ranked (minimum ' + MIN_RANK + ') — skipped.'}); return; }
+      ballots.push({name: name, order: ranks.map(function (r) { return r.label; })});
+    });
+    if (!chunks.length && text.trim()) problems.push({lvl: 'err', text: 'No “CULT CLASSICS BALLOT” header found.'});
+    return {ballots: ballots, problems: problems};
+  }
+
+  // ---------- scoring ----------
+  function score() {
+    var rows = SLATE.map(function (c) {
+      var per = state.ballots.map(function (b) { var i = b.order.indexOf(c.label); return i < 0 ? 0 : SLATE.length - i; });
+      return {k: c.label, per: per, total: per.reduce(function (a, v) { return a + v; }, 0), tb: state.tiebreak[c.label] || 0};
+    });
+    rows.sort(function (a, b) { return b.total - a.total || b.tb - a.tb || a.k.localeCompare(b.k); });
+    var place = 0;
+    rows.forEach(function (r, i) {
+      if (i === 0 || r.total !== rows[i - 1].total || r.tb !== rows[i - 1].tb) place = i + 1;
+      r.place = place;
+    });
+    return rows;
+  }
+
+  // ---------- rendering ----------
+  function render() {
+    var rows = score();
+    // winners (3 slots; a slot shows all films still tied for that place)
+    var html = '';
+    for (var s = 1; s <= WINNERS; s++) {
+      var here = rows.filter(function (r) { return r.place === s; });
+      var covered = rows.filter(function (r) { return r.place < s; }).length;
+      var tiedAtSlot = rows.filter(function (r) { return r.place === (rows[covered] || {}).place; });
+      var group = tiedAtSlot.length ? tiedAtSlot : here;
+      var overflow = covered + group.length > WINNERS && group.length > 1;
+      html += '<div class="winner"><div class="n">' + s + '.</div><div class="t">' +
+        (rows[s - 1] && !overflow && group.length === 1 ? esc(rows[s - 1].k) : group.map(function (r) { return esc(r.k); }).join(' / ')) + '</div>' +
+        (group.length > 1 ? '<div class="tie">tied — see Tie Breakers</div>' : '') + '</div>';
+    }
+    $('winners').innerHTML = rows.length && state.ballots.length ? html : '<p class="notes">Paste ballots and click Rank.</p>';
+
+    // tie groups touching the top 3: a group of 2+ films sharing (total, tiebreak) whose first place is ≤ 3
+    var tied = rows.filter(function (r) {
+      return r.place <= WINNERS && rows.filter(function (o) { return o.place === r.place; }).length > 1;
+    });
+    // once tie-break votes exist, keep the same films editable even after the tie resolves
+    if (tied.length && !state.tieSet) state.tieSet = tied.map(function (r) { return r.k; });
+    if (state.tieSet) tied = rows.filter(function (r) { return state.tieSet.indexOf(r.k) >= 0; });
+    $('tiesec').hidden = !tied.length;
+    if (tied.length) {
+      $('tienote').textContent = 'These films are tied for a top-3 spot. Enter the votes from a tie-break round, then click Re-Rank.';
+      $('tb').innerHTML = tied.map(function (r) {
+        return '<label>' + esc(r.k) + '<span class="notes">Votes:</span><input type="number" min="0" step="1" data-film="' + esc(r.k) + '" value="' + (state.tiebreak[r.k] || '') + '"></label>';
+      }).join('') + '<button type="button" id="rerank" class="primary">Re-Rank</button>';
+      $('rerank').addEventListener('click', rerank);
+    }
+
+    // table
+    var t = '<table><thead><tr><th>Film</th>' + state.ballots.map(function (b) { return '<th>' + esc(b.name) + '</th>'; }).join('') +
+      '<th>Total</th>' + (rows.some(function (r) { return r.tb; }) ? '<th>Tie-break votes</th>' : '') + '</tr></thead><tbody>';
+    var showTb = rows.some(function (r) { return r.tb; });
+    rows.forEach(function (r) {
+      t += '<tr' + (r.place <= WINNERS ? ' class="win"' : '') + '><td>' + r.place + '. ' + esc(r.k) + '</td>' +
+        r.per.map(function (v) { return '<td' + (v ? '' : ' class="z"') + '>' + v + '</td>'; }).join('') +
+        '<td class="total">' + r.total + '</td>' + (showTb ? '<td>' + (r.tb || '') + '</td>' : '') + '</tr>';
+    });
+    $('table').innerHTML = state.ballots.length ? t + '</tbody></table>' : '';
+  }
+
+  function rerank() {
+    [].forEach.call($('tb').querySelectorAll('input'), function (inp) {
+      state.tiebreak[inp.getAttribute('data-film')] = Math.max(0, parseInt(inp.value, 10) || 0);
+    });
+    render();
+  }
+
+  function run() {
+    try { localStorage.setItem(STORAGE_KEY, $('input').value); } catch (e) {}
+    var p = parseBallots($('input').value);
+    state.ballots = p.ballots; state.tiebreak = {}; state.tieSet = null;
+    $('parse').innerHTML = p.problems.map(function (x) { return '<div class="msg ' + x.lvl + '">' + esc(x.text) + '</div>'; }).join('');
+    render();
+  }
+
+  $('run').addEventListener('click', run);
+  var saved = null;
+  try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+  $('input').value = saved || $('sample').textContent;
+  run();
+})();
+</script>
+</body>
+</html>
