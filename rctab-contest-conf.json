@@ -1,0 +1,108 @@
+{
+  "tabulatorVersion" : "2.1.0",
+  "outputSettings" : {
+    "contestName" : "Reel Critics December 2026 Poll Cult Classics",
+    "outputDirectory" : "/home/sway-dev/src/git/rc-cc-vote/rctab-output",
+    "contestDate" : "2026-12-01",
+    "contestJurisdiction" : "",
+    "contestOffice" : "",
+    "tabulateByBatch" : false,
+    "tabulateByPrecinct" : false,
+    "generateCdfJson" : false
+  },
+  "cvrFileSources" : [ {
+    "filePath" : "/home/sway-dev/src/git/rc-cc-vote/data/ballots-11-30-ids-only.csv",
+    "contestId" : "",
+    "firstVoteColumnIndex" : "2",
+    "firstVoteRowIndex" : "2",
+    "idColumnIndex" : "",
+    "batchColumnIndex" : "",
+    "precinctColumnIndex" : "",
+    "overvoteDelimiter" : "",
+    "provider" : "genericCsv",
+    "overvoteLabel" : "",
+    "undeclaredWriteInLabel" : "",
+    "treatBlankAsUndeclaredWriteIn" : false
+  } ],
+  "candidates" : [ {
+    "name" : "Coherence (2013)",
+    "excluded" : false,
+    "aliases" : [ ]
+  }, {
+    "name" : "The Boondock Saints (1999)",
+    "excluded" : false,
+    "aliases" : [ ]
+  }, {
+    "name" : "Bubba Ho-tep (2002)",
+    "excluded" : false,
+    "aliases" : [ ]
+  }, {
+    "name" : "The Love Witch (2016)",
+    "excluded" : false,
+    "aliases" : [ ]
+  }, {
+    "name" : "The Cat in the Hat (2003)",
+    "excluded" : false,
+    "aliases" : [ ]
+  }, {
+    "name" : "Death to Smoochy (2002)",
+    "excluded" : false,
+    "aliases" : [ ]
+  }, {
+    "name" : "Brick (2005)",
+    "excluded" : false,
+    "aliases" : [ ]
+  }, {
+    "name" : "Under the Skin (2013)",
+    "excluded" : false,
+    "aliases" : [ ]
+  }, {
+    "name" : "Be Kind Rewind (2008)",
+    "excluded" : false,
+    "aliases" : [ ]
+  }, {
+    "name" : "The Faculty (1998)",
+    "excluded" : false,
+    "aliases" : [ ]
+  }, {
+    "name" : "Kiss Kiss Bang Bang (2005)",
+    "excluded" : false,
+    "aliases" : [ ]
+  }, {
+    "name" : "Night Watch (2004)",
+    "excluded" : false,
+    "aliases" : [ ]
+  }, {
+    "name" : "The Gamers: Dorkness Rising (2008)",
+    "excluded" : false,
+    "aliases" : [ ]
+  }, {
+    "name" : "The Fall (2006)",
+    "excluded" : false,
+    "aliases" : [ ]
+  }, {
+    "name" : "Snowpiercer (2013)",
+    "excluded" : false,
+    "aliases" : [ ]
+  } ],
+  "rules" : {
+    "tiebreakMode" : "previousRoundCountsThenRandom",
+    "overvoteRule" : "alwaysSkipToNextRank",
+    "winnerElectionMode" : "multiWinnerAllowOnlyOneWinnerPerRound",
+    "randomSeed" : "1201",
+    "numberOfWinners" : "3",
+    "multiSeatBottomsUpPercentageThreshold" : "",
+    "decimalPlacesForVoteArithmetic" : "4",
+    "maxSkippedRanksAllowed" : "1",
+    "maxRankingsAllowed" : "max",
+    "nonIntegerWinningThreshold" : false,
+    "doesFirstRoundDetermineThreshold" : false,
+    "hareQuota" : false,
+    "batchElimination" : false,
+    "cutoffElimination" : false,
+    "continueUntilTwoCandidatesRemain" : false,
+    "stopTabulationEarlyAfterRound" : "",
+    "exhaustOnDuplicateCandidate" : false,
+    "rulesDescription" : ""
+  }
+}
