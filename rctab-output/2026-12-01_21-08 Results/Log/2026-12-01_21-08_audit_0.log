@@ -1,0 +1,384 @@
+2026-12-01 21:08:40 PST INFO: Tabulation logging to: /home/sway-dev/src/git/rc-cc-vote/rctab-output/2026-12-01_21-08 Results/Log/2026-12-01_21-08_audit_0.log
+2026-12-01 21:08:40 PST INFO: Validating contest config...
+2026-12-01 21:08:40 PST INFO: Contest config validation successful.
+2026-12-01 21:08:40 PST INFO: Computer machine name: dord-swaydev
+2026-12-01 21:08:40 PST INFO: Computer user name: sway-dev
+2026-12-01 21:08:40 PST INFO: Operator name: Chris
+2026-12-01 21:08:40 PST INFO: Config file: /home/sway-dev/src/git/rc-cc-vote/rctab-contest-conf.json
+2026-12-01 21:08:40 PST AUDIT: Begin config file contents:
+2026-12-01 21:08:40 PST AUDIT: {
+2026-12-01 21:08:40 PST AUDIT:   "tabulatorVersion" : "2.1.0",
+2026-12-01 21:08:40 PST AUDIT:   "outputSettings" : {
+2026-12-01 21:08:40 PST AUDIT:     "contestName" : "Reel Critics December 2026 Poll Cult Classics",
+2026-12-01 21:08:40 PST AUDIT:     "outputDirectory" : "/home/sway-dev/src/git/rc-cc-vote/rctab-output",
+2026-12-01 21:08:40 PST AUDIT:     "contestDate" : "2026-12-01",
+2026-12-01 21:08:40 PST AUDIT:     "contestJurisdiction" : "",
+2026-12-01 21:08:40 PST AUDIT:     "contestOffice" : "",
+2026-12-01 21:08:40 PST AUDIT:     "tabulateByBatch" : false,
+2026-12-01 21:08:40 PST AUDIT:     "tabulateByPrecinct" : false,
+2026-12-01 21:08:40 PST AUDIT:     "generateCdfJson" : false
+2026-12-01 21:08:40 PST AUDIT:   },
+2026-12-01 21:08:40 PST AUDIT:   "cvrFileSources" : [ {
+2026-12-01 21:08:40 PST AUDIT:     "filePath" : "/home/sway-dev/src/git/rc-cc-vote/data/cvr-final.csv",
+2026-12-01 21:08:40 PST AUDIT:     "contestId" : "",
+2026-12-01 21:08:40 PST AUDIT:     "firstVoteColumnIndex" : "2",
+2026-12-01 21:08:40 PST AUDIT:     "firstVoteRowIndex" : "2",
+2026-12-01 21:08:40 PST AUDIT:     "idColumnIndex" : "",
+2026-12-01 21:08:40 PST AUDIT:     "batchColumnIndex" : "",
+2026-12-01 21:08:40 PST AUDIT:     "precinctColumnIndex" : "",
+2026-12-01 21:08:40 PST AUDIT:     "overvoteDelimiter" : "",
+2026-12-01 21:08:40 PST AUDIT:     "provider" : "genericCsv",
+2026-12-01 21:08:40 PST AUDIT:     "overvoteLabel" : "",
+2026-12-01 21:08:40 PST AUDIT:     "undeclaredWriteInLabel" : "",
+2026-12-01 21:08:40 PST AUDIT:     "treatBlankAsUndeclaredWriteIn" : false
+2026-12-01 21:08:40 PST AUDIT:   } ],
+2026-12-01 21:08:40 PST AUDIT:   "candidates" : [ {
+2026-12-01 21:08:40 PST AUDIT:     "name" : "Coherence (2013)",
+2026-12-01 21:08:40 PST AUDIT:     "excluded" : false,
+2026-12-01 21:08:40 PST AUDIT:     "aliases" : [ ]
+2026-12-01 21:08:40 PST AUDIT:   }, {
+2026-12-01 21:08:40 PST AUDIT:     "name" : "The Boondock Saints (1999)",
+2026-12-01 21:08:40 PST AUDIT:     "excluded" : false,
+2026-12-01 21:08:40 PST AUDIT:     "aliases" : [ ]
+2026-12-01 21:08:40 PST AUDIT:   }, {
+2026-12-01 21:08:40 PST AUDIT:     "name" : "Bubba Ho-tep (2002)",
+2026-12-01 21:08:40 PST AUDIT:     "excluded" : false,
+2026-12-01 21:08:40 PST AUDIT:     "aliases" : [ ]
+2026-12-01 21:08:40 PST AUDIT:   }, {
+2026-12-01 21:08:40 PST AUDIT:     "name" : "The Love Witch (2016)",
+2026-12-01 21:08:40 PST AUDIT:     "excluded" : false,
+2026-12-01 21:08:40 PST AUDIT:     "aliases" : [ ]
+2026-12-01 21:08:40 PST AUDIT:   }, {
+2026-12-01 21:08:40 PST AUDIT:     "name" : "The Cat in the Hat (2003)",
+2026-12-01 21:08:40 PST AUDIT:     "excluded" : false,
+2026-12-01 21:08:40 PST AUDIT:     "aliases" : [ ]
+2026-12-01 21:08:40 PST AUDIT:   }, {
+2026-12-01 21:08:40 PST AUDIT:     "name" : "Death to Smoochy (2002)",
+2026-12-01 21:08:40 PST AUDIT:     "excluded" : false,
+2026-12-01 21:08:40 PST AUDIT:     "aliases" : [ ]
+2026-12-01 21:08:40 PST AUDIT:   }, {
+2026-12-01 21:08:40 PST AUDIT:     "name" : "Brick (2005)",
+2026-12-01 21:08:40 PST AUDIT:     "excluded" : false,
+2026-12-01 21:08:40 PST AUDIT:     "aliases" : [ ]
+2026-12-01 21:08:40 PST AUDIT:   }, {
+2026-12-01 21:08:40 PST AUDIT:     "name" : "Under the Skin (2013)",
+2026-12-01 21:08:40 PST AUDIT:     "excluded" : false,
+2026-12-01 21:08:40 PST AUDIT:     "aliases" : [ ]
+2026-12-01 21:08:40 PST AUDIT:   }, {
+2026-12-01 21:08:40 PST AUDIT:     "name" : "Be Kind Rewind (2008)",
+2026-12-01 21:08:40 PST AUDIT:     "excluded" : false,
+2026-12-01 21:08:40 PST AUDIT:     "aliases" : [ ]
+2026-12-01 21:08:40 PST AUDIT:   }, {
+2026-12-01 21:08:40 PST AUDIT:     "name" : "The Faculty (1998)",
+2026-12-01 21:08:40 PST AUDIT:     "excluded" : false,
+2026-12-01 21:08:40 PST AUDIT:     "aliases" : [ ]
+2026-12-01 21:08:40 PST AUDIT:   }, {
+2026-12-01 21:08:40 PST AUDIT:     "name" : "Kiss Kiss Bang Bang (2005)",
+2026-12-01 21:08:40 PST AUDIT:     "excluded" : false,
+2026-12-01 21:08:40 PST AUDIT:     "aliases" : [ ]
+2026-12-01 21:08:40 PST AUDIT:   }, {
+2026-12-01 21:08:40 PST AUDIT:     "name" : "Night Watch (2004)",
+2026-12-01 21:08:40 PST AUDIT:     "excluded" : false,
+2026-12-01 21:08:40 PST AUDIT:     "aliases" : [ ]
+2026-12-01 21:08:40 PST AUDIT:   }, {
+2026-12-01 21:08:40 PST AUDIT:     "name" : "The Gamers: Dorkness Rising (2008)",
+2026-12-01 21:08:40 PST AUDIT:     "excluded" : false,
+2026-12-01 21:08:40 PST AUDIT:     "aliases" : [ ]
+2026-12-01 21:08:40 PST AUDIT:   }, {
+2026-12-01 21:08:40 PST AUDIT:     "name" : "The Fall (2006)",
+2026-12-01 21:08:40 PST AUDIT:     "excluded" : false,
+2026-12-01 21:08:40 PST AUDIT:     "aliases" : [ ]
+2026-12-01 21:08:40 PST AUDIT:   }, {
+2026-12-01 21:08:40 PST AUDIT:     "name" : "Snowpiercer (2013)",
+2026-12-01 21:08:40 PST AUDIT:     "excluded" : false,
+2026-12-01 21:08:40 PST AUDIT:     "aliases" : [ ]
+2026-12-01 21:08:40 PST AUDIT:   } ],
+2026-12-01 21:08:40 PST AUDIT:   "rules" : {
+2026-12-01 21:08:40 PST AUDIT:     "tiebreakMode" : "previousRoundCountsThenRandom",
+2026-12-01 21:08:40 PST AUDIT:     "overvoteRule" : "alwaysSkipToNextRank",
+2026-12-01 21:08:40 PST AUDIT:     "winnerElectionMode" : "multiWinnerAllowOnlyOneWinnerPerRound",
+2026-12-01 21:08:40 PST AUDIT:     "randomSeed" : "1201",
+2026-12-01 21:08:40 PST AUDIT:     "numberOfWinners" : "3",
+2026-12-01 21:08:40 PST AUDIT:     "multiSeatBottomsUpPercentageThreshold" : "",
+2026-12-01 21:08:40 PST AUDIT:     "decimalPlacesForVoteArithmetic" : "4",
+2026-12-01 21:08:40 PST AUDIT:     "maxSkippedRanksAllowed" : "1",
+2026-12-01 21:08:40 PST AUDIT:     "maxRankingsAllowed" : "max",
+2026-12-01 21:08:40 PST AUDIT:     "nonIntegerWinningThreshold" : false,
+2026-12-01 21:08:40 PST AUDIT:     "doesFirstRoundDetermineThreshold" : false,
+2026-12-01 21:08:40 PST AUDIT:     "hareQuota" : false,
+2026-12-01 21:08:40 PST AUDIT:     "batchElimination" : false,
+2026-12-01 21:08:40 PST AUDIT:     "cutoffElimination" : false,
+2026-12-01 21:08:40 PST AUDIT:     "continueUntilTwoCandidatesRemain" : false,
+2026-12-01 21:08:40 PST AUDIT:     "stopTabulationEarlyAfterRound" : "",
+2026-12-01 21:08:40 PST AUDIT:     "exhaustOnDuplicateCandidate" : false,
+2026-12-01 21:08:40 PST AUDIT:     "rulesDescription" : ""
+2026-12-01 21:08:40 PST AUDIT:   }
+2026-12-01 21:08:40 PST AUDIT: }
+2026-12-01 21:08:40 PST AUDIT: End config file contents.
+2026-12-01 21:08:40 PST INFO: Tabulating 'Reel Critics December 2026 Poll Cult Classics'...
+2026-12-01 21:08:40 PST AUDIT: -- Heap Stats [at the start of tabulation] --
+2026-12-01 21:08:40 PST AUDIT: Max memory: 3982 MB
+2026-12-01 21:08:40 PST AUDIT: Total memory: 146 MB
+2026-12-01 21:08:40 PST AUDIT: Free memory: 8 MB
+2026-12-01 21:08:40 PST INFO: Beginning parsing of all cast vote records from 1 configured sources...
+2026-12-01 21:08:40 PST INFO: CVR Source 1 | Reading generic CSV cast vote records from: /home/sway-dev/src/git/rc-cc-vote/data/cvr-final.csv...
+2026-12-01 21:08:40 PST INFO: CVR Source 1 | Parsed 13 valid cast vote records.
+2026-12-01 21:08:40 PST INFO: Completed parsing all cast vote records. Parsed 13 valid cast vote records successfully from 1 configured CVR sources.
+2026-12-01 21:08:40 PST INFO: Writing cast vote records in generic format to file: /home/sway-dev/src/git/rc-cc-vote/rctab-output/2026-12-01_21-08 Results/2026-12-01_21-08_rctab_cvr.csv...
+2026-12-01 21:08:40 PST INFO: Successfully wrote: /home/sway-dev/src/git/rc-cc-vote/rctab-output/2026-12-01_21-08 Results/2026-12-01_21-08_rctab_cvr.csv
+2026-12-01 21:08:40 PST INFO: File /home/sway-dev/src/git/rc-cc-vote/rctab-output/2026-12-01_21-08 Results/2026-12-01_21-08_rctab_cvr.csv written with hash 5a71d29dbefcea6a0e45ba1da303bdb76935416419049c97a4f7c698f7a1365919e0df10eefa20d2e8b07a3b3d56bfe4700bc53dd0739ed39e15f5d839edb469
+2026-12-01 21:08:40 PST AUDIT: -- Heap Stats [after reading CVRs] --
+2026-12-01 21:08:40 PST AUDIT: Max memory: 3982 MB
+2026-12-01 21:08:40 PST AUDIT: Total memory: 146 MB
+2026-12-01 21:08:40 PST AUDIT: Free memory: 5 MB
+2026-12-01 21:08:40 PST INFO: There are 15 declared candidates for this contest:
+2026-12-01 21:08:40 PST INFO: Coherence (2013)
+2026-12-01 21:08:40 PST INFO: Bubba Ho-tep (2002)
+2026-12-01 21:08:40 PST INFO: Brick (2005)
+2026-12-01 21:08:40 PST INFO: Under the Skin (2013)
+2026-12-01 21:08:40 PST INFO: Be Kind Rewind (2008)
+2026-12-01 21:08:40 PST INFO: The Faculty (1998)
+2026-12-01 21:08:40 PST INFO: Night Watch (2004)
+2026-12-01 21:08:40 PST INFO: The Fall (2006)
+2026-12-01 21:08:40 PST INFO: The Love Witch (2016)
+2026-12-01 21:08:40 PST INFO: The Cat in the Hat (2003)
+2026-12-01 21:08:40 PST INFO: The Gamers: Dorkness Rising (2008)
+2026-12-01 21:08:40 PST INFO: Kiss Kiss Bang Bang (2005)
+2026-12-01 21:08:40 PST INFO: Death to Smoochy (2002)
+2026-12-01 21:08:40 PST INFO: The Boondock Saints (1999)
+2026-12-01 21:08:40 PST INFO: Snowpiercer (2013)
+2026-12-01 21:08:40 PST INFO: Round: 1
+2026-12-01 21:08:40 PST AUDIT: [Round] 1 [CVR] 1 [counted for] The Fall (2006)
+2026-12-01 21:08:40 PST AUDIT: [Round] 1 [CVR] 2 [counted for] Bubba Ho-tep (2002)
+2026-12-01 21:08:40 PST AUDIT: [Round] 1 [CVR] 3 [counted for] Coherence (2013)
+2026-12-01 21:08:40 PST AUDIT: [Round] 1 [CVR] 4 [counted for] Coherence (2013)
+2026-12-01 21:08:40 PST AUDIT: [Round] 1 [CVR] 5 [counted for] The Gamers: Dorkness Rising (2008)
+2026-12-01 21:08:40 PST AUDIT: [Round] 1 [CVR] 6 [counted for] Coherence (2013)
+2026-12-01 21:08:40 PST AUDIT: [Round] 1 [CVR] 7 [counted for] The Fall (2006)
+2026-12-01 21:08:40 PST AUDIT: [Round] 1 [CVR] 8 [counted for] The Faculty (1998)
+2026-12-01 21:08:40 PST AUDIT: [Round] 1 [CVR] 9 [counted for] The Fall (2006)
+2026-12-01 21:08:40 PST AUDIT: [Round] 1 [CVR] 10 [counted for] The Fall (2006)
+2026-12-01 21:08:40 PST AUDIT: [Round] 1 [CVR] 11 [counted for] Bubba Ho-tep (2002)
+2026-12-01 21:08:40 PST AUDIT: [Round] 1 [CVR] 12 [counted for] Snowpiercer (2013)
+2026-12-01 21:08:40 PST AUDIT: [Round] 1 [CVR] 13 [counted for] Be Kind Rewind (2008)
+2026-12-01 21:08:40 PST INFO: Winning threshold set to 4.
+2026-12-01 21:08:40 PST INFO: Candidate "Coherence (2013)" got 3 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Bubba Ho-tep (2002)" got 2 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Brick (2005)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Under the Skin (2013)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Be Kind Rewind (2008)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Faculty (1998)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Night Watch (2004)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Fall (2006)" got 4 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Love Witch (2016)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Cat in the Hat (2003)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Gamers: Dorkness Rising (2008)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Kiss Kiss Bang Bang (2005)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Death to Smoochy (2002)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Boondock Saints (1999)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Snowpiercer (2013)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Fall (2006)" was elected in round 1 with 4 votes.
+2026-12-01 21:08:40 PST INFO: Candidate "TallyDecision[candidateName=The Fall (2006), decisionType=ELECTED, wasDecidedViaTieBreak=false, round=1]" was elected with a surplus fraction of 0.
+2026-12-01 21:08:40 PST INFO: Round: 2
+2026-12-01 21:08:40 PST AUDIT: [Round] 2 [CVR] 1 [transferred to] Be Kind Rewind (2008) [value] 0.0000
+2026-12-01 21:08:40 PST AUDIT: [Round] 2 [CVR] 7 [transferred to] Bubba Ho-tep (2002) [value] 0.0000
+2026-12-01 21:08:40 PST AUDIT: [Round] 2 [CVR] 9 [transferred to] Death to Smoochy (2002) [value] 0.0000
+2026-12-01 21:08:40 PST AUDIT: [Round] 2 [CVR] 10 [transferred to] Bubba Ho-tep (2002) [value] 0.0000
+2026-12-01 21:08:40 PST INFO: Winning threshold set to 4.
+2026-12-01 21:08:40 PST INFO: Candidate "Coherence (2013)" got 3 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Bubba Ho-tep (2002)" got 2.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Brick (2005)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Under the Skin (2013)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Be Kind Rewind (2008)" got 1.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Faculty (1998)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Night Watch (2004)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Love Witch (2016)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Cat in the Hat (2003)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Gamers: Dorkness Rising (2008)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Kiss Kiss Bang Bang (2005)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Death to Smoochy (2002)" got 0.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Boondock Saints (1999)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Snowpiercer (2013)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Boondock Saints (1999)" lost a tie-breaker in round 2 against "Brick (2005)", "Death to Smoochy (2002)", "Kiss Kiss Bang Bang (2005)", "Night Watch (2004)", "The Cat in the Hat (2003)", "The Love Witch (2016)", and "Under the Skin (2013)". Each candidate had 0 vote(s). Comparing previous round counts still resulted in a tie among "Kiss Kiss Bang Bang (2005)", "Brick (2005)", "Under the Skin (2013)", "Death to Smoochy (2002)", "Night Watch (2004)", "The Boondock Saints (1999)", "The Cat in the Hat (2003)", and "The Love Witch (2016)", so we fell back to random. The candidate was randomly selected.
+2026-12-01 21:08:40 PST INFO: Round: 3
+2026-12-01 21:08:40 PST INFO: Winning threshold set to 4.
+2026-12-01 21:08:40 PST INFO: Candidate "Coherence (2013)" got 3 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Bubba Ho-tep (2002)" got 2.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Brick (2005)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Under the Skin (2013)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Be Kind Rewind (2008)" got 1.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Faculty (1998)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Night Watch (2004)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Love Witch (2016)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Cat in the Hat (2003)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Gamers: Dorkness Rising (2008)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Kiss Kiss Bang Bang (2005)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Death to Smoochy (2002)" got 0.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Snowpiercer (2013)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Kiss Kiss Bang Bang (2005)" lost a tie-breaker in round 3 against "Brick (2005)", "Death to Smoochy (2002)", "Night Watch (2004)", "The Cat in the Hat (2003)", "The Love Witch (2016)", and "Under the Skin (2013)". Each candidate had 0 vote(s). Comparing previous round counts still resulted in a tie among "Kiss Kiss Bang Bang (2005)", "Brick (2005)", "Under the Skin (2013)", "Death to Smoochy (2002)", "Night Watch (2004)", "The Cat in the Hat (2003)", and "The Love Witch (2016)", so we fell back to random. The candidate was randomly selected.
+2026-12-01 21:08:40 PST INFO: Round: 4
+2026-12-01 21:08:40 PST INFO: Winning threshold set to 4.
+2026-12-01 21:08:40 PST INFO: Candidate "Coherence (2013)" got 3 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Bubba Ho-tep (2002)" got 2.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Brick (2005)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Under the Skin (2013)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Be Kind Rewind (2008)" got 1.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Faculty (1998)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Death to Smoochy (2002)" got 0.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Night Watch (2004)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Love Witch (2016)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Cat in the Hat (2003)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Gamers: Dorkness Rising (2008)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Snowpiercer (2013)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Under the Skin (2013)" lost a tie-breaker in round 4 against "Brick (2005)", "Death to Smoochy (2002)", "Night Watch (2004)", "The Cat in the Hat (2003)", and "The Love Witch (2016)". Each candidate had 0 vote(s). Comparing previous round counts still resulted in a tie among "Brick (2005)", "Under the Skin (2013)", "Death to Smoochy (2002)", "Night Watch (2004)", "The Cat in the Hat (2003)", and "The Love Witch (2016)", so we fell back to random. The candidate was randomly selected.
+2026-12-01 21:08:40 PST INFO: Round: 5
+2026-12-01 21:08:40 PST INFO: Winning threshold set to 4.
+2026-12-01 21:08:40 PST INFO: Candidate "Coherence (2013)" got 3 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Bubba Ho-tep (2002)" got 2.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Brick (2005)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Be Kind Rewind (2008)" got 1.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Faculty (1998)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Death to Smoochy (2002)" got 0.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Night Watch (2004)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Love Witch (2016)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Cat in the Hat (2003)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Gamers: Dorkness Rising (2008)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Snowpiercer (2013)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Cat in the Hat (2003)" lost a tie-breaker in round 5 against "Brick (2005)", "Death to Smoochy (2002)", "Night Watch (2004)", and "The Love Witch (2016)". Each candidate had 0 vote(s). Comparing previous round counts still resulted in a tie among "Brick (2005)", "Death to Smoochy (2002)", "Night Watch (2004)", "The Cat in the Hat (2003)", and "The Love Witch (2016)", so we fell back to random. The candidate was randomly selected.
+2026-12-01 21:08:40 PST INFO: Round: 6
+2026-12-01 21:08:40 PST INFO: Winning threshold set to 4.
+2026-12-01 21:08:40 PST INFO: Candidate "Coherence (2013)" got 3 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Bubba Ho-tep (2002)" got 2.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Brick (2005)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Be Kind Rewind (2008)" got 1.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Faculty (1998)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Death to Smoochy (2002)" got 0.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Night Watch (2004)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Love Witch (2016)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Gamers: Dorkness Rising (2008)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Snowpiercer (2013)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Night Watch (2004)" lost a tie-breaker in round 6 against "Brick (2005)", "Death to Smoochy (2002)", and "The Love Witch (2016)". Each candidate had 0 vote(s). Comparing previous round counts still resulted in a tie among "Brick (2005)", "Death to Smoochy (2002)", "Night Watch (2004)", and "The Love Witch (2016)", so we fell back to random. The candidate was randomly selected.
+2026-12-01 21:08:40 PST INFO: Round: 7
+2026-12-01 21:08:40 PST INFO: Winning threshold set to 4.
+2026-12-01 21:08:40 PST INFO: Candidate "Coherence (2013)" got 3 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Bubba Ho-tep (2002)" got 2.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Brick (2005)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Be Kind Rewind (2008)" got 1.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Faculty (1998)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Death to Smoochy (2002)" got 0.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Love Witch (2016)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Gamers: Dorkness Rising (2008)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Snowpiercer (2013)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Love Witch (2016)" lost a tie-breaker in round 7 against "Brick (2005)" and "Death to Smoochy (2002)". Each candidate had 0 vote(s). Comparing previous round counts still resulted in a tie among "Brick (2005)", "Death to Smoochy (2002)", and "The Love Witch (2016)", so we fell back to random. The candidate was randomly selected.
+2026-12-01 21:08:40 PST INFO: Round: 8
+2026-12-01 21:08:40 PST INFO: Winning threshold set to 4.
+2026-12-01 21:08:40 PST INFO: Candidate "Coherence (2013)" got 3 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Bubba Ho-tep (2002)" got 2.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Brick (2005)" got 0 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Be Kind Rewind (2008)" got 1.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Faculty (1998)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Death to Smoochy (2002)" got 0.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Gamers: Dorkness Rising (2008)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Snowpiercer (2013)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Death to Smoochy (2002)" lost a tie-breaker in round 8 against "Brick (2005)". Each candidate had 0 vote(s). Comparing previous round counts still resulted in a tie between "Brick (2005)" and "Death to Smoochy (2002)", so we fell back to random. The candidate was randomly selected.
+2026-12-01 21:08:40 PST INFO: Round: 9
+2026-12-01 21:08:40 PST AUDIT: [Round] 9 [CVR] 9 [transferred to] Brick (2005) [value] 0.0000
+2026-12-01 21:08:40 PST INFO: Winning threshold set to 4.
+2026-12-01 21:08:40 PST INFO: Candidate "Coherence (2013)" got 3 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Bubba Ho-tep (2002)" got 2.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Brick (2005)" got 0.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Be Kind Rewind (2008)" got 1.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Faculty (1998)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Gamers: Dorkness Rising (2008)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Snowpiercer (2013)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Brick (2005)" was eliminated in round 9 with 0.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Round: 10
+2026-12-01 21:08:40 PST AUDIT: [Round] 10 [CVR] 9 [transferred to] Coherence (2013) [value] 0.0000
+2026-12-01 21:08:40 PST INFO: Winning threshold set to 4.
+2026-12-01 21:08:40 PST INFO: Candidate "Coherence (2013)" got 3.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Bubba Ho-tep (2002)" got 2.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Be Kind Rewind (2008)" got 1.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Faculty (1998)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Gamers: Dorkness Rising (2008)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Snowpiercer (2013)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Gamers: Dorkness Rising (2008)" lost a tie-breaker in round 10 against "Be Kind Rewind (2008)", "Snowpiercer (2013)", and "The Faculty (1998)". Each candidate had 1.0000 vote(s). Comparing previous round counts still resulted in a tie among "Be Kind Rewind (2008)", "The Faculty (1998)", "Snowpiercer (2013)", and "The Gamers: Dorkness Rising (2008)", so we fell back to random. The candidate was randomly selected.
+2026-12-01 21:08:40 PST INFO: Round: 11
+2026-12-01 21:08:40 PST AUDIT: [Round] 11 [CVR] 5 [transferred to] Be Kind Rewind (2008)
+2026-12-01 21:08:40 PST INFO: Winning threshold set to 4.
+2026-12-01 21:08:40 PST INFO: Candidate "Coherence (2013)" got 3.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Bubba Ho-tep (2002)" got 2.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Be Kind Rewind (2008)" got 2.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Faculty (1998)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Snowpiercer (2013)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Snowpiercer (2013)" lost a tie-breaker in round 11 against "The Faculty (1998)". Each candidate had 1 vote(s). Comparing previous round counts still resulted in a tie between "The Faculty (1998)" and "Snowpiercer (2013)", so we fell back to random. The candidate was randomly selected.
+2026-12-01 21:08:40 PST INFO: Round: 12
+2026-12-01 21:08:40 PST AUDIT: [Round] 12 [CVR] 12 [transferred to] Be Kind Rewind (2008)
+2026-12-01 21:08:40 PST INFO: Winning threshold set to 4.
+2026-12-01 21:08:40 PST INFO: Candidate "Coherence (2013)" got 3.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Bubba Ho-tep (2002)" got 2.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Be Kind Rewind (2008)" got 3.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Faculty (1998)" got 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "The Faculty (1998)" was eliminated in round 12 with 1 vote(s).
+2026-12-01 21:08:40 PST INFO: Round: 13
+2026-12-01 21:08:40 PST AUDIT: [Round] 13 [CVR] 8 [transferred to] Be Kind Rewind (2008)
+2026-12-01 21:08:40 PST INFO: Winning threshold set to 4.
+2026-12-01 21:08:40 PST INFO: Candidate "Coherence (2013)" got 3.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Bubba Ho-tep (2002)" got 2.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Be Kind Rewind (2008)" got 4.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Be Kind Rewind (2008)" was elected in round 13 with 4.0000 votes.
+2026-12-01 21:08:40 PST INFO: Candidate "TallyDecision[candidateName=Be Kind Rewind (2008), decisionType=ELECTED, wasDecidedViaTieBreak=false, round=13]" was elected with a surplus fraction of 0.
+2026-12-01 21:08:40 PST INFO: Round: 14
+2026-12-01 21:08:40 PST AUDIT: [Round] 14 [CVR] 1 [transferred to] Bubba Ho-tep (2002) [value] 0.0000
+2026-12-01 21:08:40 PST AUDIT: [Round] 14 [CVR] 5 [transferred to] Bubba Ho-tep (2002) [value] 0.0000
+2026-12-01 21:08:40 PST AUDIT: [Round] 14 [CVR] 8 [transferred to] Coherence (2013) [value] 0.0000
+2026-12-01 21:08:40 PST AUDIT: [Round] 14 [CVR] 12 [transferred to] Coherence (2013) [value] 0.0000
+2026-12-01 21:08:40 PST AUDIT: [Round] 14 [CVR] 13 [transferred to] Bubba Ho-tep (2002) [value] 0.0000
+2026-12-01 21:08:40 PST INFO: Winning threshold set to 4.
+2026-12-01 21:08:40 PST INFO: Candidate "Coherence (2013)" got 3.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Bubba Ho-tep (2002)" got 2.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Bubba Ho-tep (2002)" was eliminated in round 14 with 2.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Round: 15
+2026-12-01 21:08:40 PST AUDIT: [Round] 15 [CVR] 1 [transferred to] Coherence (2013) [value] 0.0000
+2026-12-01 21:08:40 PST AUDIT: [Round] 15 [CVR] 2 [transferred to] Coherence (2013)
+2026-12-01 21:08:40 PST AUDIT: [Round] 15 [CVR] 5 [transferred to] Coherence (2013) [value] 0.0000
+2026-12-01 21:08:40 PST AUDIT: [Round] 15 [CVR] 7 [transferred to] Coherence (2013) [value] 0.0000
+2026-12-01 21:08:40 PST AUDIT: [Round] 15 [CVR] 10 [became inactive] Inactive Ballots by Exhausted Choices [value] 0.0000
+2026-12-01 21:08:40 PST AUDIT: [Round] 15 [CVR] 11 [transferred to] Coherence (2013)
+2026-12-01 21:08:40 PST AUDIT: [Round] 15 [CVR] 13 [transferred to] Coherence (2013) [value] 0.0000
+2026-12-01 21:08:40 PST INFO: Winning threshold set to 4.
+2026-12-01 21:08:40 PST INFO: Candidate "Coherence (2013)" got 5.0000 vote(s).
+2026-12-01 21:08:40 PST INFO: Candidate "Coherence (2013)" was elected in round 15 with 5.0000 votes.
+2026-12-01 21:08:40 PST INFO: Candidate "TallyDecision[candidateName=Coherence (2013), decisionType=ELECTED, wasDecidedViaTieBreak=false, round=15]" was elected with a surplus fraction of 0.2000.
+2026-12-01 21:08:40 PST INFO: Round: 16
+2026-12-01 21:08:40 PST AUDIT: [Round] 16 [CVR] 1 [became inactive] Final Round Surplus [value] 0.0000
+2026-12-01 21:08:40 PST AUDIT: [Round] 16 [CVR] 2 [became inactive] Final Round Surplus [value] 0.2000
+2026-12-01 21:08:40 PST AUDIT: [Round] 16 [CVR] 3 [became inactive] Final Round Surplus [value] 0.2000
+2026-12-01 21:08:40 PST AUDIT: [Round] 16 [CVR] 4 [became inactive] Final Round Surplus [value] 0.2000
+2026-12-01 21:08:40 PST AUDIT: [Round] 16 [CVR] 5 [became inactive] Final Round Surplus [value] 0.0000
+2026-12-01 21:08:40 PST AUDIT: [Round] 16 [CVR] 6 [became inactive] Final Round Surplus [value] 0.2000
+2026-12-01 21:08:40 PST AUDIT: [Round] 16 [CVR] 7 [became inactive] Final Round Surplus [value] 0.0000
+2026-12-01 21:08:40 PST AUDIT: [Round] 16 [CVR] 8 [became inactive] Final Round Surplus [value] 0.0000
+2026-12-01 21:08:40 PST AUDIT: [Round] 16 [CVR] 9 [became inactive] Final Round Surplus [value] 0.0000
+2026-12-01 21:08:40 PST AUDIT: [Round] 16 [CVR] 11 [became inactive] Final Round Surplus [value] 0.2000
+2026-12-01 21:08:40 PST AUDIT: [Round] 16 [CVR] 12 [became inactive] Final Round Surplus [value] 0.0000
+2026-12-01 21:08:40 PST AUDIT: [Round] 16 [CVR] 13 [became inactive] Final Round Surplus [value] 0.0000
+2026-12-01 21:08:40 PST INFO: Winning threshold set to 4.
+2026-12-01 21:08:40 PST INFO: Generating summary spreadsheet: /home/sway-dev/src/git/rc-cc-vote/rctab-output/2026-12-01_21-08 Results/2026-12-01_21-08_summary_report.csv...
+2026-12-01 21:08:40 PST INFO: File /home/sway-dev/src/git/rc-cc-vote/rctab-output/2026-12-01_21-08 Results/2026-12-01_21-08_summary_report.csv written with hash 9b44d1053c2314b7da9d8a6c50b13b66dc006c19d60a426c02460aefe14114e31871c2d11f6a194f75f562aa164d440a028f06d7954ad229145bfeb04fbb3b0a
+2026-12-01 21:08:40 PST INFO: Summary spreadsheet generated successfully.
+2026-12-01 21:08:40 PST INFO: Generating summary spreadsheet: /home/sway-dev/src/git/rc-cc-vote/rctab-output/2026-12-01_21-08 Results/2026-12-01_21-08_detailed_report.csv...
+2026-12-01 21:08:40 PST INFO: File /home/sway-dev/src/git/rc-cc-vote/rctab-output/2026-12-01_21-08 Results/2026-12-01_21-08_detailed_report.csv written with hash cfe9aa42a473d84e63a197b7c60f92062f4fe55625eb97717d7c0ea3091029d76b04c87c373e13b6a172b17e2a22e8255ae6e6a636408f6a325aaefbb37b0a08
+2026-12-01 21:08:40 PST INFO: Summary spreadsheet generated successfully.
+2026-12-01 21:08:40 PST INFO: Generating summary JSON file: /home/sway-dev/src/git/rc-cc-vote/rctab-output/2026-12-01_21-08 Results/2026-12-01_21-08_detailed_report.json...
+2026-12-01 21:08:40 PST INFO: File /home/sway-dev/src/git/rc-cc-vote/rctab-output/2026-12-01_21-08 Results/2026-12-01_21-08_detailed_report.json written with hash f403c2ed42e0f18d4a9260f22ebf3164e9c9b65ec7cd1ba7e3787d1bf47284b2bf3ae38c9b6d1f6c982d53f9cbec18ee4f8e7e75b01c6129d816b3e8bafb01f0
+2026-12-01 21:08:40 PST INFO: JSON file generated successfully.
+2026-12-01 21:08:40 PST AUDIT: -- Heap Stats [after tabulation complete] --
+2026-12-01 21:08:40 PST AUDIT: Max memory: 3982 MB
+2026-12-01 21:08:40 PST AUDIT: Total memory: 184 MB
+2026-12-01 21:08:40 PST AUDIT: Free memory: 90 MB
+2026-12-01 21:08:40 PST INFO: Cast Vote Record summary:
+2026-12-01 21:08:40 PST INFO: Source 1: /home/sway-dev/src/git/rc-cc-vote/data/cvr-final.csv
+2026-12-01 21:08:40 PST INFO:   Uses Provider: genericCsv
+2026-12-01 21:08:40 PST INFO:   Read 13 cast vote records
+2026-12-01 21:08:40 PST INFO: Tabulation session completed.
+2026-12-01 21:08:40 PST INFO: Results written to: /home/sway-dev/src/git/rc-cc-vote/rctab-output/2026-12-01_21-08 Results

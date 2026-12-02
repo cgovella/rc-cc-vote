@@ -1,0 +1,405 @@
+{
+  "config" : {
+    "contest" : "Reel Critics December 2026 Poll Cult Classics",
+    "date" : "2026-12-01",
+    "generatedBy" : "RCTab 2.1.0",
+    "jurisdiction" : "",
+    "office" : ""
+  },
+  "jsonFormatVersion" : "1",
+  "results" : [ {
+    "inactiveBallots" : {
+      "exhaustedChoices" : "0",
+      "overvotes" : "0",
+      "repeatedRankings" : "0",
+      "skippedRankings" : "0"
+    },
+    "round" : 1,
+    "tally" : {
+      "Be Kind Rewind (2008)" : "1",
+      "Brick (2005)" : "0",
+      "Bubba Ho-tep (2002)" : "2",
+      "Coherence (2013)" : "3",
+      "Death to Smoochy (2002)" : "0",
+      "Kiss Kiss Bang Bang (2005)" : "0",
+      "Night Watch (2004)" : "0",
+      "Snowpiercer (2013)" : "1",
+      "The Boondock Saints (1999)" : "0",
+      "The Cat in the Hat (2003)" : "0",
+      "The Faculty (1998)" : "1",
+      "The Fall (2006)" : "4",
+      "The Gamers: Dorkness Rising (2008)" : "1",
+      "The Love Witch (2016)" : "0",
+      "Under the Skin (2013)" : "0"
+    },
+    "tallyResults" : [ {
+      "elected" : "The Fall (2006)",
+      "transfers" : { }
+    } ],
+    "threshold" : "4"
+  }, {
+    "inactiveBallots" : {
+      "exhaustedChoices" : "0",
+      "overvotes" : "0",
+      "repeatedRankings" : "0",
+      "skippedRankings" : "0"
+    },
+    "round" : 2,
+    "tally" : {
+      "Be Kind Rewind (2008)" : "1.0000",
+      "Brick (2005)" : "0",
+      "Bubba Ho-tep (2002)" : "2.0000",
+      "Coherence (2013)" : "3",
+      "Death to Smoochy (2002)" : "0.0000",
+      "Kiss Kiss Bang Bang (2005)" : "0",
+      "Night Watch (2004)" : "0",
+      "Snowpiercer (2013)" : "1",
+      "The Boondock Saints (1999)" : "0",
+      "The Cat in the Hat (2003)" : "0",
+      "The Faculty (1998)" : "1",
+      "The Fall (2006)" : "4.0000",
+      "The Gamers: Dorkness Rising (2008)" : "1",
+      "The Love Witch (2016)" : "0",
+      "Under the Skin (2013)" : "0"
+    },
+    "tallyResults" : [ {
+      "eliminated" : "The Boondock Saints (1999)",
+      "transfers" : { }
+    } ],
+    "threshold" : "4"
+  }, {
+    "inactiveBallots" : {
+      "exhaustedChoices" : "0",
+      "overvotes" : "0",
+      "repeatedRankings" : "0",
+      "skippedRankings" : "0"
+    },
+    "round" : 3,
+    "tally" : {
+      "Be Kind Rewind (2008)" : "1.0000",
+      "Brick (2005)" : "0",
+      "Bubba Ho-tep (2002)" : "2.0000",
+      "Coherence (2013)" : "3",
+      "Death to Smoochy (2002)" : "0.0000",
+      "Kiss Kiss Bang Bang (2005)" : "0",
+      "Night Watch (2004)" : "0",
+      "Snowpiercer (2013)" : "1",
+      "The Cat in the Hat (2003)" : "0",
+      "The Faculty (1998)" : "1",
+      "The Fall (2006)" : "4.0000",
+      "The Gamers: Dorkness Rising (2008)" : "1",
+      "The Love Witch (2016)" : "0",
+      "Under the Skin (2013)" : "0"
+    },
+    "tallyResults" : [ {
+      "eliminated" : "Kiss Kiss Bang Bang (2005)",
+      "transfers" : { }
+    } ],
+    "threshold" : "4"
+  }, {
+    "inactiveBallots" : {
+      "exhaustedChoices" : "0",
+      "overvotes" : "0",
+      "repeatedRankings" : "0",
+      "skippedRankings" : "0"
+    },
+    "round" : 4,
+    "tally" : {
+      "Be Kind Rewind (2008)" : "1.0000",
+      "Brick (2005)" : "0",
+      "Bubba Ho-tep (2002)" : "2.0000",
+      "Coherence (2013)" : "3",
+      "Death to Smoochy (2002)" : "0.0000",
+      "Night Watch (2004)" : "0",
+      "Snowpiercer (2013)" : "1",
+      "The Cat in the Hat (2003)" : "0",
+      "The Faculty (1998)" : "1",
+      "The Fall (2006)" : "4.0000",
+      "The Gamers: Dorkness Rising (2008)" : "1",
+      "The Love Witch (2016)" : "0",
+      "Under the Skin (2013)" : "0"
+    },
+    "tallyResults" : [ {
+      "eliminated" : "Under the Skin (2013)",
+      "transfers" : { }
+    } ],
+    "threshold" : "4"
+  }, {
+    "inactiveBallots" : {
+      "exhaustedChoices" : "0",
+      "overvotes" : "0",
+      "repeatedRankings" : "0",
+      "skippedRankings" : "0"
+    },
+    "round" : 5,
+    "tally" : {
+      "Be Kind Rewind (2008)" : "1.0000",
+      "Brick (2005)" : "0",
+      "Bubba Ho-tep (2002)" : "2.0000",
+      "Coherence (2013)" : "3",
+      "Death to Smoochy (2002)" : "0.0000",
+      "Night Watch (2004)" : "0",
+      "Snowpiercer (2013)" : "1",
+      "The Cat in the Hat (2003)" : "0",
+      "The Faculty (1998)" : "1",
+      "The Fall (2006)" : "4.0000",
+      "The Gamers: Dorkness Rising (2008)" : "1",
+      "The Love Witch (2016)" : "0"
+    },
+    "tallyResults" : [ {
+      "eliminated" : "The Cat in the Hat (2003)",
+      "transfers" : { }
+    } ],
+    "threshold" : "4"
+  }, {
+    "inactiveBallots" : {
+      "exhaustedChoices" : "0",
+      "overvotes" : "0",
+      "repeatedRankings" : "0",
+      "skippedRankings" : "0"
+    },
+    "round" : 6,
+    "tally" : {
+      "Be Kind Rewind (2008)" : "1.0000",
+      "Brick (2005)" : "0",
+      "Bubba Ho-tep (2002)" : "2.0000",
+      "Coherence (2013)" : "3",
+      "Death to Smoochy (2002)" : "0.0000",
+      "Night Watch (2004)" : "0",
+      "Snowpiercer (2013)" : "1",
+      "The Faculty (1998)" : "1",
+      "The Fall (2006)" : "4.0000",
+      "The Gamers: Dorkness Rising (2008)" : "1",
+      "The Love Witch (2016)" : "0"
+    },
+    "tallyResults" : [ {
+      "eliminated" : "Night Watch (2004)",
+      "transfers" : { }
+    } ],
+    "threshold" : "4"
+  }, {
+    "inactiveBallots" : {
+      "exhaustedChoices" : "0",
+      "overvotes" : "0",
+      "repeatedRankings" : "0",
+      "skippedRankings" : "0"
+    },
+    "round" : 7,
+    "tally" : {
+      "Be Kind Rewind (2008)" : "1.0000",
+      "Brick (2005)" : "0",
+      "Bubba Ho-tep (2002)" : "2.0000",
+      "Coherence (2013)" : "3",
+      "Death to Smoochy (2002)" : "0.0000",
+      "Snowpiercer (2013)" : "1",
+      "The Faculty (1998)" : "1",
+      "The Fall (2006)" : "4.0000",
+      "The Gamers: Dorkness Rising (2008)" : "1",
+      "The Love Witch (2016)" : "0"
+    },
+    "tallyResults" : [ {
+      "eliminated" : "The Love Witch (2016)",
+      "transfers" : { }
+    } ],
+    "threshold" : "4"
+  }, {
+    "inactiveBallots" : {
+      "exhaustedChoices" : "0",
+      "overvotes" : "0",
+      "repeatedRankings" : "0",
+      "skippedRankings" : "0"
+    },
+    "round" : 8,
+    "tally" : {
+      "Be Kind Rewind (2008)" : "1.0000",
+      "Brick (2005)" : "0",
+      "Bubba Ho-tep (2002)" : "2.0000",
+      "Coherence (2013)" : "3",
+      "Death to Smoochy (2002)" : "0.0000",
+      "Snowpiercer (2013)" : "1",
+      "The Faculty (1998)" : "1",
+      "The Fall (2006)" : "4.0000",
+      "The Gamers: Dorkness Rising (2008)" : "1"
+    },
+    "tallyResults" : [ {
+      "eliminated" : "Death to Smoochy (2002)",
+      "transfers" : { }
+    } ],
+    "threshold" : "4"
+  }, {
+    "inactiveBallots" : {
+      "exhaustedChoices" : "0",
+      "overvotes" : "0",
+      "repeatedRankings" : "0",
+      "skippedRankings" : "0"
+    },
+    "round" : 9,
+    "tally" : {
+      "Be Kind Rewind (2008)" : "1.0000",
+      "Brick (2005)" : "0.0000",
+      "Bubba Ho-tep (2002)" : "2.0000",
+      "Coherence (2013)" : "3",
+      "Snowpiercer (2013)" : "1",
+      "The Faculty (1998)" : "1",
+      "The Fall (2006)" : "4.0000",
+      "The Gamers: Dorkness Rising (2008)" : "1"
+    },
+    "tallyResults" : [ {
+      "eliminated" : "Brick (2005)",
+      "transfers" : { }
+    } ],
+    "threshold" : "4"
+  }, {
+    "inactiveBallots" : {
+      "exhaustedChoices" : "0",
+      "overvotes" : "0",
+      "repeatedRankings" : "0",
+      "skippedRankings" : "0"
+    },
+    "round" : 10,
+    "tally" : {
+      "Be Kind Rewind (2008)" : "1.0000",
+      "Bubba Ho-tep (2002)" : "2.0000",
+      "Coherence (2013)" : "3.0000",
+      "Snowpiercer (2013)" : "1",
+      "The Faculty (1998)" : "1",
+      "The Fall (2006)" : "4.0000",
+      "The Gamers: Dorkness Rising (2008)" : "1"
+    },
+    "tallyResults" : [ {
+      "eliminated" : "The Gamers: Dorkness Rising (2008)",
+      "transfers" : {
+        "Be Kind Rewind (2008)" : "1"
+      }
+    } ],
+    "threshold" : "4"
+  }, {
+    "inactiveBallots" : {
+      "exhaustedChoices" : "0",
+      "overvotes" : "0",
+      "repeatedRankings" : "0",
+      "skippedRankings" : "0"
+    },
+    "round" : 11,
+    "tally" : {
+      "Be Kind Rewind (2008)" : "2.0000",
+      "Bubba Ho-tep (2002)" : "2.0000",
+      "Coherence (2013)" : "3.0000",
+      "Snowpiercer (2013)" : "1",
+      "The Faculty (1998)" : "1",
+      "The Fall (2006)" : "4.0000"
+    },
+    "tallyResults" : [ {
+      "eliminated" : "Snowpiercer (2013)",
+      "transfers" : {
+        "Be Kind Rewind (2008)" : "1"
+      }
+    } ],
+    "threshold" : "4"
+  }, {
+    "inactiveBallots" : {
+      "exhaustedChoices" : "0",
+      "overvotes" : "0",
+      "repeatedRankings" : "0",
+      "skippedRankings" : "0"
+    },
+    "round" : 12,
+    "tally" : {
+      "Be Kind Rewind (2008)" : "3.0000",
+      "Bubba Ho-tep (2002)" : "2.0000",
+      "Coherence (2013)" : "3.0000",
+      "The Faculty (1998)" : "1",
+      "The Fall (2006)" : "4.0000"
+    },
+    "tallyResults" : [ {
+      "eliminated" : "The Faculty (1998)",
+      "transfers" : {
+        "Be Kind Rewind (2008)" : "1"
+      }
+    } ],
+    "threshold" : "4"
+  }, {
+    "inactiveBallots" : {
+      "exhaustedChoices" : "0",
+      "overvotes" : "0",
+      "repeatedRankings" : "0",
+      "skippedRankings" : "0"
+    },
+    "round" : 13,
+    "tally" : {
+      "Be Kind Rewind (2008)" : "4.0000",
+      "Bubba Ho-tep (2002)" : "2.0000",
+      "Coherence (2013)" : "3.0000",
+      "The Fall (2006)" : "4.0000"
+    },
+    "tallyResults" : [ {
+      "elected" : "Be Kind Rewind (2008)",
+      "transfers" : { }
+    } ],
+    "threshold" : "4"
+  }, {
+    "inactiveBallots" : {
+      "exhaustedChoices" : "0",
+      "overvotes" : "0",
+      "repeatedRankings" : "0",
+      "skippedRankings" : "0"
+    },
+    "round" : 14,
+    "tally" : {
+      "Be Kind Rewind (2008)" : "4.0000",
+      "Bubba Ho-tep (2002)" : "2.0000",
+      "Coherence (2013)" : "3.0000",
+      "The Fall (2006)" : "4.0000"
+    },
+    "tallyResults" : [ {
+      "eliminated" : "Bubba Ho-tep (2002)",
+      "transfers" : {
+        "Coherence (2013)" : "2"
+      }
+    } ],
+    "threshold" : "4"
+  }, {
+    "inactiveBallots" : {
+      "exhaustedChoices" : "0.0000",
+      "overvotes" : "0",
+      "repeatedRankings" : "0",
+      "skippedRankings" : "0"
+    },
+    "round" : 15,
+    "tally" : {
+      "Be Kind Rewind (2008)" : "4.0000",
+      "Coherence (2013)" : "5.0000",
+      "The Fall (2006)" : "4.0000"
+    },
+    "tallyResults" : [ {
+      "elected" : "Coherence (2013)",
+      "transfers" : {
+        "exhausted" : "1.0000"
+      }
+    } ],
+    "threshold" : "4"
+  }, {
+    "inactiveBallots" : {
+      "exhaustedChoices" : "0.0000",
+      "finalRoundSurplus" : "1.0000",
+      "overvotes" : "0",
+      "repeatedRankings" : "0",
+      "skippedRankings" : "0"
+    },
+    "round" : 16,
+    "tally" : {
+      "Be Kind Rewind (2008)" : "4.0000",
+      "Coherence (2013)" : "4.0000",
+      "The Fall (2006)" : "4.0000"
+    },
+    "tallyResults" : [ ],
+    "threshold" : "4"
+  } ],
+  "summary" : {
+    "finalThreshold" : "4",
+    "numCandidates" : 15,
+    "numWinners" : 3,
+    "totalNumBallots" : "13",
+    "undervotes" : 0
+  }
+}
