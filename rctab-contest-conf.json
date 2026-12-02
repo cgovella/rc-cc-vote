@@ -11,7 +11,7 @@
     "generateCdfJson" : false
   },
   "cvrFileSources" : [ {
-    "filePath" : "/home/sway-dev/src/git/rc-cc-vote/data/ballots-11-30-ids-only.csv",
+    "filePath" : "/home/sway-dev/src/git/rc-cc-vote/data/cvr-final.csv",
     "contestId" : "",
     "firstVoteColumnIndex" : "2",
     "firstVoteRowIndex" : "2",
